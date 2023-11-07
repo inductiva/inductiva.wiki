@@ -1,6 +1,6 @@
 # Protein Solvation Scenario
 
-The Protein Solvation Scenario models the dynamics of a protein solvated in water inside a cubic box using the GROMACS simulator. The system is modeled with motion equations for individual atoms, following the prescription of a molecular force field approximation.
+The Protein Solvation Scenario models the dynamics of a protein solvated in water inside a cubic box using the GROMACS simulator. The system is modelled with motion equations for individual atoms, following the prescription of a molecular force field approximation.
 
 To access all the visualization and post-processing features of this scenario, you need to install the extra dependencies for the molecules package with the following command: 
 
@@ -11,12 +11,9 @@ Now, let's dive into an example!
 
 ### Example
 To test this scenario, you can download directly a protein from the RCSB database using its PDB ID. For this example, let's consider insulin (PDB ID equal to 1ZNI).
-Do not forget to insert your API Key (check the [main page](https://github.com/inductiva/inductiva/tree/main#api-access-tokens) to see how to get one).
 
 ```python
 import inductiva
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Download the insulin protein (ID - "1ZNI") from RCSB database
 insulin_pdb_file = inductiva.molecules.utils.download_pdb_from_rcsb(pdb_id="1ZNI")
@@ -40,12 +37,12 @@ To initialize the scenario, the user can define the following parameters:
 - `temperature`: Temperature of the system in K.
 
 Before the simulation, files undergo automatic pre-processing in the backend to strip away all non-protein components of the system, such as ligands, non-standard residues, or water molecules, leaving only the protein.
-We tested the scenario with structures predicted by the [AlphaFold2 model](https://alphafold.ebi.ac.uk) and structures from the [RCSB Protein Data Bank](https://www.rcsb.org), but you can provide any other well-formatted PDB file as input, as long as it contains at least one protein chain with all its atoms coordinates. Please be aware that PDB files downloaded directly from RCSB may need extra preparation, other than removing non-protein elements, like filling in missing atoms. Our API doesn't handle this of pre-processing step, so you can use software like [Modeller](https://salilab.org/modeller/) or [Chimera](https://www.cgl.ucsf.edu/chimera/) for this purpose.
+We tested the scenario with structures predicted by the [AlphaFold2 model](https://alphafold.ebi.ac.uk) and structures from the [RCSB Protein Data Bank](https://www.rcsb.org), but you can provide any other well-formatted PDB file as input, as long as it contains at least one protein chain with all its atoms coordinates. Please be aware that PDB files downloaded directly from RCSB may need extra preparation, other than removing non-protein elements, like filling in missing atoms. Our API doesn't handle this pre-processing step, so you can use software like [Modeller](https://salilab.org/modeller/) or [Chimera](https://www.cgl.ucsf.edu/chimera/) for this purpose.
 
 
 The user can further define the following simulation parameters:
-- `simulation_time_ns`: The simulation time, in nanoseconds. Default value is 10.
-- `output_timestep_ps`: The time interval between recorded snapshots of the atom's positions in the trajectory output file, in picoseconds. Default value is 1.
+- `simulation_time_ns`: The simulation time, in nanoseconds. The default value is 10.
+- `output_timestep_ps`: The time interval between recorded snapshots of the atom's positions in the trajectory output file, in picoseconds. The default value is 1.
 - `integrator`: The integrator to use for the simulation.
     Options:
                 - "md" ([Molecular Dynamics](https://manual.gromacs.org/documentation/2019/reference-manual/algorithms/molecular-dynamics.html)): Accurate leap-frog algorithm for
@@ -54,13 +51,14 @@ The user can further define the following simulation parameters:
                 leap-frog scheme.
                 - "bd" ([Brownian Dynamics](https://manual.gromacs.org/documentation/2021.2/reference-manual/algorithms/brownian-dynamics.html)): Euler integrator for Brownian or
                 position Langevin dynamics.
-    Default value if "md".
-- `n_steps_min`: Number of steps for energy minimization. Default value is 5000.
+    The default value is "md".
+- `n_steps_min`: Number of steps for energy minimization. The default value is 5000.
 - `ignore_warnings`: Whether to ignore warnings during grompp (gromacs preprocessor) step. If set to False, the simulation will fail if there are warnings. If True, the simulation will run and ignore the warnings, but the results may have inaccuracies. Use with caution. 
 
-Moreover, the hardware and interaction are configured with the usual general parameters - `machine_group`, `run_async`. Launching a simulation returns a task object, which can be used to verify the status of the simulation, get the simulation outputs and access post-processing tools. See more in [Tasks](inductiva/README.md).
+Moreover, the hardware can be defined and configured through `inductiva.resources.MachineGroup`, check the [machines section](https://github.com/inductiva/inductiva/tree/main/inductiva/resources#manage-computational-resources). Launching a simulation returns a task object, which can be used to verify the status of the simulation, get the simulation outputs and access post-processing tools. See more in [Tasks](inductiva/README.md).
 
-## Output and Post-processing 
+## Output and Post-processing
+
 The simulation output folder contains trajectory data spanning the simulation duration and the protein's topology. These files are necessary to generate an interactive trajectory visualization using [NGLview](https://github.com/nglviewer/nglview). Users have the flexibility to select the protein's representation type, including options to display or hide the backbone, and they can also specify the criteria for visualization selection. You can refer to the [documentation](https://nglviewer.org/ngl/api/manual/usage/selection-language.html) for guidance on creating custom selections according to your preferences. Currently, Inductiva's visualization tools for molecular dynamics only work in Jupyter Notebook environment.
 
 
@@ -90,4 +88,4 @@ output.render_attribute_per_residue(rmsf_values)
   <img src="https://github.com/inductiva/inductiva/blob/0bc4afcbf6361a309288a755e1469cbdeaba1d5e/resources/media/md/rmsf_viz.png" alt="Centered Image" width="350" height="250">
 </p>
 
-In the visualization of the RMSF coloured protein backbone, the red parts represent residues with higher mobility.
+In the visualization of the RMSF-coloured protein backbone, the red parts represent residues with higher mobility.

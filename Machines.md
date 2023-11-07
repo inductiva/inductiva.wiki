@@ -14,8 +14,6 @@ Note that a `MachineGroup` is literally a group of individual machines that do n
 import inductiva
 from inductiva import molecules
 
-inductiva.api_key = "YOUR_API_KEY"
-
 # Create a MachineGroup object with a single machine of the desired type
 mg = inductiva.resources.MachineGroup(
     machine_type="c2-standard-4",
@@ -56,8 +54,6 @@ mg.terminate()
 
 import inductiva
 from inductiva import molecules
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Create a MachineGroup with 10 machines
 mg = inductiva.resources.MachineGroup(

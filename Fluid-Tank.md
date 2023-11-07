@@ -16,13 +16,10 @@ Albeit this is a quite simple simulation scenario, the Fluid Tank Scenario illus
 SPH capabilities of the API. If you would like to use other more complex SPH scenarios,
 please let us know via simulations@inductiva.ai.
 
-We provide the following example to demonstrate the Fluid Tank Scenario. Do not forget to insert
-your API Key (check the [main page](https://github.com/inductiva/inductiva/tree/main#api-access-tokens) to see how get one).
+We provide the following example to demonstrate the Fluid Tank Scenario. 
 
 ```python
 import inductiva
-
-inductiva.api_key="YOUR_API_KEY"
 
 scenario = inductiva.fluids.FluidTank(
     shape=inductiva.fluids.shapes.Cylinder(radius=0.5, height=1),
@@ -32,15 +29,15 @@ scenario = inductiva.fluids.FluidTank(
     outlet=inductiva.fluids.CylindricalTankOutlet(radius=0.1, height=0.1))
 
 task = scenario.simulate(simulation_time=5,
-                           output_time_step=0.1,
-                           resolution="medium")
+                         output_time_step=0.1,
+                         resolution="medium")
 
 output = task.get_output()
 
 output.render()
 ```
 
-The initialization of the scenario requires the:
+The initialization of the scenario requires:
 - `shape`: The shape of the tank. It supports both `Cylinder` and `Cube`shapes.
 For the cylinder the radius and height can be specified, whilst the cube only
  requires the edge length;

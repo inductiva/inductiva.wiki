@@ -1,7 +1,7 @@
 # Wind Tunnel Scenario
 
-This scenario models the aerodynamics of an object inside a virtual wind tunnel for a given airflow velocity. To model the air as an incompressible fluid and simplify the equations of motion under study, we restrict ourselves here to maximum speeds available is 100 m/s. Above this, the model is innacurate since it does not account for the compressibility of the air at those speeds.
-Air is injected through one side of the wind tunnel and exits through an outlet on the opposite side. The air flow within the tunnel is modified according to the structure of the object. The system is modelled with the steady-state equations for incompressible flow and the $k-\epsilon$ turbulence models. The simulation is currently performed with the OpenFOAM simulator.
+This scenario models the aerodynamics of an object inside a virtual wind tunnel for a given airflow velocity. To model the air as an incompressible fluid and simplify the equations of motion under study, we restrict ourselves here to the maximum speed available is 100 m/s. Above this, the model is inaccurate since it does not account for the compressibility of the air at those speeds.
+Air is injected through one side of the wind tunnel and exits through an outlet on the opposite side. The airflow within the tunnel is modified according to the structure of the object. The system is modelled with the steady-state equations for incompressible flow and the $k-\epsilon$ turbulence models. The simulation is currently performed with the OpenFOAM simulator.
 
 ### Example:
 
@@ -9,12 +9,8 @@ Air is injected through one side of the wind tunnel and exits through an outlet 
 
 This example requires an object of OBJ or STL format, we make one available through the code.
 
-Do not forget to insert your API Key (check the [main page](https://github.com/inductiva/inductiva/tree/main#api-access-tokens) to see how get one).
-
 ```python
 import inductiva
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Url to a test an object in Inductiva Github repository
 vehicle_url = "https://raw.githubusercontent.com/inductiva/inductiva/main" \
@@ -54,10 +50,11 @@ Now, the user is ready to simulate the steady state. Here, the user chooses the 
 
 The simulation parameters available for the user to configure are:
 - `num_iterations`: Set the maximum number of iterations for the iterative algorithm to converge.
-- `resolution`: Controls the resolution of the meshing that is done prior to the simulation. The higher the resolution, the finer the meshing. Available options: "high", "medium", "low".
+- `resolution`: Controls the resolution of the meshing that is done prior to the simulation. The higher the resolution, the finer the meshing. Available options: "high", "medium", and "low".
 
-Moreover, the hardware and interaction are configured with the usual general parameters - `machine_group`, `run_async`, `n_cores`.
+Moreover, the hardware is configured through the creation of a `machine_group` to run your simulations - see more in the [Machine Groups section](inductiva/resources/README.md).
 Launching a simulation returns a task object, which can be used to verify the status of the simulation, get the simulation outputs and access post-processing tools. See more in the [Tasks section](inductiva/tasks/README.md).
+
 
 ## Output and Post-Processing
 
@@ -69,18 +66,18 @@ The simulation output will contain several sub-directories with files that can b
 
 ### Post-processing methods
 
-Since at times the simulation output files can be large, e.g. 1 Gb, the user can choose to download only some of the default outputs that are post-processed
+Since at times the simulation output files can be large, e.g. 1 GB, the user can choose to download only some of the default outputs that are post-processed
 remotely by just doing `output=task.get_output()` (e.g., pressure field, streamlines and flow_slice). Alternatively, the user can choose to download all simulation outputs with `output=task.get_output(all_files=True)` and post-process as wishes locally. 
 
 In any case, to obtain these metrics the user can use the following post-processing methods available through the `output` object:
 - `get_output_mesh`: Returns two pyvista meshes, one of the airflow over the entire domain and the other of data on the object.
-    These meshes contain the results of the simulation, which are breakdown and visualized with the next methods.
-- `get_object_pressure_field`: Returns a MeshData object - object with scalar measurements at each point and face of the mesh, as well as rendering capabilities -  with the pressure field over the object mesh. This object can be rendered with `render()`.
+    These meshes contain the results of the simulation, which are visualized with the next methods.
+- `get_object_pressure_field`: Returns a MeshData object - an object with scalar measurements at each point and face of the mesh, as well as rendering capabilities -  with the pressure field over the object mesh. This object can be rendered with `render()`.
 - `get_streamlines`: Input parameters - `max_time`, `n_points`, `initial_step_length`, `source_radius`, `source_center`. Returns a `Streamlines` - an object with the mesh of the streamlines and a `render()` method with the vehicle inside the WindTunnel. The streamlines have pressure and velocity components of airflow over the domain.
 - `get_flow_slice`: Input parameters - `plane`, `origin`. Returns a `FlowSlice` - an object with the mesh of a slice of the domain with flow properties over the mesh, and a `render()` method with the vehicle inside the WindTunnel. The flow slice has pressure and velocity components of the airflow over the domain.
 - `get_force_coefficients`: Returns a list with the force coefficients of the steady state - Drag, Lift, Front Lift and Rear Lift - that represent the forces acting on the object. 
 
-Each visualization method has extra configuration parameters that can be passed to the `render()` method, see in the examples below for an overview for each of them.
+Each visualization method has extra configuration parameters that can be passed to the `render()` method, see the examples below for an overview of each of them.
 
 **Remark: **
 - For those running on Google Colab or a headless server, further extra dependencies are required. Install them with `!apt install libgl1-mesa-glx xvfb`
@@ -93,7 +90,7 @@ streamlines.render(virtual_display=True, save_path="streamlines.png")
 
 - To save your visualizations, please use the 'q' key to close the plotter. Some operating systems, particularly Windows, may encounter issues when attempting to save a screenshot if you use the exit button in the GUI.
 
-The next example fetches the default post-processed files and renders the respective visualizations. The last one, fetches the full simulation outputs, and with the same interface the user can configure the post-processing methods to extract the metrics he desires and render the visualizations.
+The next example fetches the default post-processed files and renders the respective visualizations. The last one fetches the full simulation outputs, and with the same interface, the user can configure the post-processing methods to extract the metrics he desires and render the visualizations.
 
 ### Example for default files:
 

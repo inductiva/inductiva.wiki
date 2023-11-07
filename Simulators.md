@@ -26,8 +26,6 @@ This follows a classical example in CFD with the flow around a cylinder.
 ```python
 import inductiva
 
-inductiva.api_key = "YOUR_API_KEY"
-
 # Download the configuration files into a folder
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
@@ -66,8 +64,6 @@ To run a simulation you can follow the same structure as above for DualSPHysics.
 ```python
 import inductiva
 
-inductiva.api_key = "YOUR_API_KEY"
-
 # Set simulation input directory
 input_dir = "splishsplash_example"
 
@@ -96,8 +92,6 @@ All of these folders should be inside an input directory. Finally, to run a simu
 ````python
 import inductiva
 
-inductiva.api_key = "YOUR_API_KEY"
-
 # Set simulation input directory
 input_dir = "motorbike_tutorial"
 
@@ -122,8 +116,6 @@ SWASH is a simulator that solves the shallow water equations and is used to simu
 ```python
 import inductiva
 
-inductiva.api_key = "YOUR_API_KEY"
-
 # Set simulation input directory
 input_dir = "swash_example"
 
@@ -142,8 +134,6 @@ XBeach is a simulator with a two-dimensional model for wave propagation, sedimen
 
 ```python
 import inductiva
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Set simulation input directory
 input_dir = "swash_example"
@@ -167,8 +157,6 @@ Below, we run the [protein solvation scenario]() with GROMACS and show how this 
 
 ```python
 import inductiva
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Set simulation input directory
 input_dir = "molecules_water_box"
@@ -201,8 +189,6 @@ For instance, let's use DualSPHysics as an example again. Let's launch a machine
 
 ```python
 import inductiva
-
-inductiva.api_key = "YOUR_API_KEY"
 
 # Initialize your machines
 my_machine_group = inductiva.resources.MachineGroup(

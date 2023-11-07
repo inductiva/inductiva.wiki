@@ -12,15 +12,12 @@ is performed using the [SWASH](https://swash.sourceforge.io/) simulator.
 ### Example 1: Simulating waves on a synthetic bathymetry
 
 You can follow this example to simulate and visualize the wave propagation in a bathymetry
-that represents a Coastal Area. To avoid having to download any data for now, we will start by run a simulation
-on synthetic bathymetry, that is procedurally generated using the API.
-
-Do not forget to insert your API Key (check the [main page](https://github.com/inductiva/inductiva/tree/main#api-access-tokens) to see how get one).
+that represents a Coastal Area. To avoid having to download any data for now, we will start by simulating
+on synthetic bathymetry, which is procedurally generated using the API.
 
 ```python
 import inductiva
 
-inductiva.api_key = "YOUR_API_KEY"
 bathymetry = inductiva.coastal.Bathymetry.from_random_depths(x_range=(0,100),
           y_range=(0,100),
           x_num=100,
@@ -43,7 +40,7 @@ output = task.get_output()
 output.render(movie_path="movie_path.mp4", fps=5)
 ```
 
-Let's go in depth to each of the steps in the example above.
+Let's go in-depth to each of the steps in the example above.
 
 We start by generating a random bathymetry using the [Diamond-Square algorithm](https://en.wikipedia.org/wiki/Diamond-square_algorithm).
 The bathymetry has the following parameters that can be tuned by the user:
@@ -76,18 +73,18 @@ bathymetry.plot(show=True)
 
 After the generation, the bathymetry is ready to be used to initialize the simulation scenario.
 The user needs only to further define the following parameters:
-- `water_level`: The water level, in meters. By deafult is 0 (standard sea-level);
+- `water_level`: The water level, in meters. By default is 0 (standard sea-level);
 - `wave_source_location`: The location of the wave source. Supported
-  locations are: N (north), S (south), E (east), W (west),
+  locations are N (north), S (south), E (east), and W (west),
   corresponding to the upper, lower, right and left boundaries of
   the simulation domain, respectively;
 - `wave_amplitude`: The amplitude of the wave, in meters.
 - `wave_period`: The period of the wave, in seconds.
 
-Once the scenario is created, run the simulation by specifying the various
-time parameters of the scenario.simulate() method:
+Once the scenario is created, you can simulate by specifying the various
+time parameters of the `scenario.simulate()` method:
 - `simulation_time`: Total simulation time, in seconds;
-- `time_step`: The system evolve in discrete time steps given by this argument;
+- `time_step`: The system evolves in discrete time steps given by this argument;
 - `output_time_step`: The system's information is written to the output files
 (that contain the water level and velocities). This is not done for all time steps,
 but only in `output_time_step` intervals.
@@ -108,7 +105,7 @@ Now let's perform our simulations with real data!
 
 Start by loading a bathymetry. This can be done e.g. by reading an
 [ASCII XYZ file](https://emodnet.ec.europa.eu/sites/emodnet.ec.europa.eu/files/public/20171127_DTM_exchange_format_specification_v1.6.pdf),
-a standard format for bathymetry data (for examples, see e.g. the [European Marine Observation and Data Network](https://emodnet.ec.europa.eu/geoviewer/#!/)).
+a standard format for bathymetry data (for example, see e.g. the [European Marine Observation and Data Network](https://emodnet.ec.europa.eu/geoviewer/#!/)).
 Here we shall use the bathymetry data from Algarve.
 
 ```python
@@ -125,7 +122,7 @@ bathymetry = inductiva.coastal.Bathymetry.from_ascii_xyz_file(
 This bathymetry contains the depth data in 1683395 points, all across the entire Algarve
 region, that spans over 120kms width. To visualize we can specify a resolution for the plot
 (in this case 200m x 200m), which downsizes the bathymetry depths to a size more
-maneagable to the plot.
+manageable to the plot.
 
 ```python
 bathymetry.plot(x_resolution=200, y_resolution=200, show=True)
@@ -177,7 +174,7 @@ scenario, interpolation to a regular grid is automatically attempted with a
 default resolution of 2m x 2m and no pre-configured strategy to fill depths at
 positions missing in the bathymetry.
 
-Once the scenario is created, run the simulation as follows:
+Once the scenario is created, you can simulate as follows:
 
 ```python
 task = scenario.simulate(simulation_time=100, output_time_step=1)
