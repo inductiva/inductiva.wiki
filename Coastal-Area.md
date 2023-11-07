@@ -68,7 +68,7 @@ bathymetry.plot(show=True)
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/resources/bathymetry/bathymetry_random.png" alt="Raw bathymetry" width="550" height="450">
+  <img src="https://github.com/inductiva/inductiva/blob/main/assets/bathymetry/bathymetry_random.png" alt="Raw bathymetry" width="550" height="450">
 </p>
 
 After the generation, the bathymetry is ready to be used to initialize the simulation scenario.
@@ -96,7 +96,7 @@ output.render(movie_path = "movie_path.mp4", fps=5)
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/resources/media/random_coastal_area.gif" alt="Coastal area simulation" width="550" height="450">
+  <img src="https://github.com/inductiva/inductiva/blob/main/assets/media/random_coastal_area.gif" alt="Coastal area simulation" width="550" height="450">
 </p>
 
 ### Example 2: Simulating waves on a real bathymetry
@@ -129,7 +129,7 @@ bathymetry.plot(x_resolution=200, y_resolution=200, show=True)
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/resources/media/bathymetry.png" alt="Algarve bath" width="550" height="450">
+  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/assets/media/bathymetry.png" alt="Algarve bath" width="550" height="450">
 </p>
 
 This raw bathymetry data spans an area too large and sparsely sampled to
@@ -142,7 +142,7 @@ bathymetry.plot(show=True)
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/resources/media/bathymetry_cropped.png" alt="Algarve bath" width="550" height="450">
+  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/assets/media/bathymetry_cropped.png" alt="Algarve bath" width="550" height="450">
 </p>
 
 To be used in a simulation, the bathymetry data must be interpolated to a
@@ -192,6 +192,6 @@ output.render()
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/resources/media/coastal_area.gif" alt="Algarve bath" width="550" height="450">
+  <img src="https://github.com/inductiva/inductiva/blob/main/inductiva/coastal/assets/media/coastal_area.gif" alt="Algarve bath" width="550" height="450">
 </p>
 

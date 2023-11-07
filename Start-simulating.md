@@ -62,5 +62,5 @@ pressure_field.render(virtual_display=True, save_path="pressure_field.png")
 ```
 
 <p align="center">
-  <img src="https://github.com/inductiva/inductiva/blob/main/resources/media/openfoam/pressure_field.png?raw=true" alt="Pressure Field of a vehicle." width="400" height="330" >
+  <img src="https://github.com/inductiva/inductiva/blob/main/assets/media/openfoam/pressure_field.png?raw=true" alt="Pressure Field of a vehicle." width="400" height="330" >
 </p>

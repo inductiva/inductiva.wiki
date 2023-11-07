@@ -62,4 +62,4 @@ Then run the following code:
 output.render()
 ```
 
-<div align="center"><img src="https://github.com/inductiva/inductiva/blob/main/resources/media/fluid_tank.gif?raw=true" alt="Fluid Tank simulation" width="250" height="150" /></div>
+<div align="center"><img src="https://github.com/inductiva/inductiva/blob/main/assets/media/fluid_tank.gif?raw=true" alt="Fluid Tank simulation" width="250" height="150" /></div>
