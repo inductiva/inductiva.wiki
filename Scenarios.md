@@ -14,4 +14,4 @@ These are the currently available scenarios:
 | <div align="center"><img src="https://github.com/inductiva/inductiva/blob/main/assets/media/fluid_tank.gif?raw=true" alt="Fluid Tank simulation" width="250" height="150" /></div> | <div align="center"><img src="https://github.com/inductiva/inductiva/blob/main/assets/media/openfoam/default_pressure_field.png?raw=true" alt="Wind tunnel simulation" width="300" height="200" /></div> |
 </div>
 
-Furthermore, we provide the mechanics for users to build their own scenarios without much trouble! Check out the [Build your own scenario](#build-your-own-scenario) section to learn how to do it.
+Furthermore, we provide the mechanics for users to build their own scenarios without much trouble! Check out the [[Build your own scenario|Build-your-own-scenario]] section to learn how to do it.
