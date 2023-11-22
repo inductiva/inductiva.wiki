@@ -9,7 +9,7 @@
 ## Simulate
 
 * [Simulators](Simulators)
-    - [DualSPHysics](simulators/DualSPHysics)
+    - [DualSPHysics](/simulators/DualSPHysics)
     - [SPlisHSPlasH](simulators/SPlisHSPlasH)
     - [OpenFOAM](simulators/OpenFOAM)
     - [SWASH](simulators/SWASH)
