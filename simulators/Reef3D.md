@@ -19,10 +19,11 @@ To run the simulation users pass a folder with the above files and all others re
 The parallelization of the simulation is handled automatically by Inductiva API, based on the number of cores available in the machine.
 
 **General Arguments:**
-- `machine_group`: set the machines where the simulations will run. Check [here](Machines.md) for further detail. If not selected the simulations will be picked-up by a default pool shared by everyone.
+- `machine_group`: set the machines where the simulations will run. Check [here](Machines) for further detail. If not selected the simulations will be picked-up by a default pool shared by everyone.
 - `storage_dir`: set the directory where the output files will be stored in the cloud. If not selected the output files will be stored in a folder named with the task id of the simulation.
 
-For further information on handling the task of the simulation see [here](Tasks.md).
+For further information on handling the task of the simulation see [here](Tasks).
+
 ## Example
 
 Here, we follow the tutorial with [regular wave propagation](https://github.com/REEF3D/REEF3D/tree/master/Tutorials/REEF3D_FNPF/8_1%20Regular%20Wave%20Propagation) from Reef3D repository.
