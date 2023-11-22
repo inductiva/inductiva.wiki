@@ -5,7 +5,7 @@ No installation or management of the simulators is required, no need to worry ab
 
 The simulators currently available are all open-source and have their dedicated documentation:
 - [SPlisHSPlasH](https://github.com/InteractiveComputerGraphics/SPlisHSPlasH)
-- [DualSPHysics](https://github.com/DualSPHysics/DualSPHysics)
+- [DualSPHysics](https://dual.sphysics.org/)
 - [OpenFOAM](https://www.openfoam.com/)
 - [SWASH](https://swash.sourceforge.io/)
 - [XBeach](https://oss.deltares.nl/web/xbeach/)

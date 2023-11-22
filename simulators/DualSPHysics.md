@@ -1,8 +1,17 @@
-## DualSPHysics simulator
+# DualSPHysics simulator
 
 DualSPHysics is a Smoothed-Particle Hydrodynamics (SPH) simulator. The simulator is usually configured by a single file with the extension `.xml`. This file contains all the information about the simulation, including the geometry, the physical properties of the fluids, the boundary conditions, the numerical parameters, and the output files. Sometimes the configuration can also use extra geometry files. 
 
-The default name used for the configuration file is `config.xml`. However, you can use any name for the configuration file when running the simulation, e.g., `my_simulation.xml`:
+To run a DualSPHysics simulation you will need to set the commands. In general, there are two main commands that are required to run a simulation: `gencase` and `dualsphysics`. The `gencase` command is used to generate the case files that will be used by the `dualsphysics` command to run the simulation. Thereafter, there are other commands that allow you to post-process the results. Examples of this are:
+- `partvtk`: to generate VTK files with the particle trajectories;
+- `isosurface`: to generate VTK files with the isosurfaces of the fluid;
+- `measuretool`: to generate CSV files with measurements of the fluid properties.
+
+For an extensive list of commands please check the DualSPHysics [documentation](https://dual.sphysics.org/). For the API, you can passed them in lower case and we will handle the rest for you!
+
+## Example
+
+In this example, we run a classical CFD case of a flow over a cylinder. 
 
 ```python
 import inductiva
@@ -10,7 +19,7 @@ import inductiva
 # Download the configuration files into a folder
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "dualsph-flow-cylinder.zip"
+    "dualsphysics-input-example.zip"
 )
 
 commands = [{"cmd": "gencase config flow_cylinder -save:all", "prompts": []},

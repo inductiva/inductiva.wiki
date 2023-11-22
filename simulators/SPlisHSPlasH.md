@@ -8,7 +8,7 @@ SPlisHSPlasH is a Smoothed-Particle Hydrodynamics (SPH) simulator that covers a 
 import inductiva
 
 input_dir = inductiva.utils.files.download_from_url(
-    "https://storage.googleapis.com/inductiva-api-demo-files"
+    "https://storage.googleapis.com/inductiva-api-demo-files/"
     "splishsplash-input-example.zip")
 
 # Set simulation input directory
