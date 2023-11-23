@@ -22,7 +22,7 @@ import inductiva
 # Set simulation input directory
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "openfoam-input-example.zip")
+    "openfoam-input-example.zip", unzip=True)
 
 # Set the simulation commands
 commands = parallel_commands = [

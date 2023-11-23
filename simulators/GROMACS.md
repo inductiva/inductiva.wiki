@@ -13,7 +13,7 @@ import inductiva
 
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "gromacs-input-example.zip")
+    "gromacs-input-example.zip", unzip=True)
 
 commands = [
     {"cmd": "gmx solvate -cs tip4p -box 2.3 -o conf.gro -p topol.top", "prompts": []},

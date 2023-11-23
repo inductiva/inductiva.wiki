@@ -19,7 +19,7 @@ import inductiva
 # Download the configuration files into a folder
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "dualsphysics-input-example.zip"
+    "dualsphysics-input-example.zip", unzip=True
 )
 
 commands = [{"cmd": "gencase config flow_cylinder -save:all", "prompts": []},

@@ -9,7 +9,7 @@ import inductiva
 
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "splishsplash-input-example.zip")
+    "splishsplash-input-example.zip", unzip=True)
 
 # Set simulation input directory
 splishsplash = inductiva.simulators.SplishSplash()

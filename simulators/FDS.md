@@ -22,7 +22,7 @@ import inductiva
 
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "fds-input-example.zip")
+    "fds-input-example.zip", unzip=True)
 
 fds = inductiva.simulators.FDS()
 

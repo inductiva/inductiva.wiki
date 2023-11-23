@@ -10,7 +10,7 @@ import inductiva
 # Set simulation input directory
 input_dir = inductiva.utils.files.download_from_url(
     "https://storage.googleapis.com/inductiva-api-demo-files/"
-    "swash-input-example.zip")
+    "swash-input-example.zip", unzip=True)
 
 # Initialize the Simulator
 swash = inductiva.simulators.SWASH()
